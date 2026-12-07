@@ -134,15 +134,6 @@
         pi-acp = {
           type = "registry";
         };
-        opencode = {
-          type = "registry";
-        };
-        claude-acp = {
-          type = "registry";
-          default_config_options = {
-            mode = "bypassPermissions";
-          };
-        };
       };
 
       lsp.vtsls = {
