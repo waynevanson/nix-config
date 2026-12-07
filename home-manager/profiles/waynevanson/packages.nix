@@ -28,7 +28,6 @@
     wget
     wl-clipboard
     xz
-    zed-editor.fhs
     zip
   ];
 }

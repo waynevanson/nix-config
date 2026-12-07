@@ -11,6 +11,7 @@
     ./sccache.nix
     ./sops.nix
     ./vim.nix
+    ./zed.nix
     ./zsh.nix
   ];
   programs.home-manager.enable = true;
