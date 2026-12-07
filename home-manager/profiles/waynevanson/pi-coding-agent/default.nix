@@ -44,7 +44,18 @@ in
       themes = [ "${configDir}/themes" ];
       skills = [ "${configDir}/skills" ];
       extensions = [ "${configDir}/extensions" ];
-      packages = [ ];
+      packages = [ "${inputs.self.packages.${system}.pi-observational-memory}" ];
+
+      observational-memory = {
+        compactAfterTokens = 81000;
+        compactAfterTokensMode = "ratio";
+        compactAfterTokensRatio = 0.5;
+        model = {
+          id = "deepseek-flash";
+          provider = "deepseek";
+          thinking = "off";
+        };
+      };
     };
   };
 

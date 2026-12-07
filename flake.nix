@@ -276,6 +276,7 @@
         pi-catppuccin-themes = ./packages/pi-catppuccin-themes;
         pi-coding-agent = ./packages/pi-coding-agent;
         pi-config-extensions = ./packages/pi-config-extensions;
+        pi-observational-memory = ./packages/pi-observational-memory;
       });
       nixosModules = {
         custom = ./modules/custom;
