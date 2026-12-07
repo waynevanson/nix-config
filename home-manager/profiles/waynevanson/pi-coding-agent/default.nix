@@ -61,17 +61,4 @@ in
 
   sops.secrets.moonshotai-api-key.key = "moonshotai/api-key";
   sops.secrets.deepseek-token.key = "deepseek/token";
-
-  # todo: abstract out better
-  # todo: create our own qna and questionairre tools becuase there are some bugs.
-  home.file = {
-    # todo: rename themes to `pi-coding-agent`
-    "${configDir}/themes/catppuccin-mocha.json".source = "${
-      inputs.self.packages.${system}.pi-catppuccin-themes
-    }/share/pi/themes/catppuccin-mocha.json";
-
-    "${configDir}/themes/catppuccin-latte.json".source = "${
-      inputs.self.packages.${system}.pi-catppuccin-themes
-    }/share/pi/themes/catppuccin-latte.json";
-  };
 }
