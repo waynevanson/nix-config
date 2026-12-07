@@ -34,7 +34,7 @@ in
     extraPackages = with pkgs; [
       nodejs
       bun
-      inputs.self.packages.${system}.codelens
+      ripgrep
     ];
     settings = {
       defaultProvider = "deepseek";
