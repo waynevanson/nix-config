@@ -18,6 +18,14 @@ let
         attic-client.enable = false;
         cosmic.enable = false;
         gnome.enable = true;
+        # Keeps running (and stops scanning out) with the lid closed; see
+        # modules/custom/services/lid.nix.
+        lid = {
+          enable = true;
+          # Locks the session so GNOME stops scanning out; costs an unlock
+          # prompt when the lid is opened again.
+          lockOnClose = true;
+        };
       };
     };
   };
@@ -94,14 +102,6 @@ let
     # todo: move this somewhere so it's consumed by everything
     # Set your time zone.
     time.timeZone = "Australia/Melbourne";
-    # Closing the lid keeps the machine awake. All three are set explicitly
-    # because the *ExternalPower*/*Docked* variants fall back to
-    # HandleLidSwitch, but behaved as "suspend" when unset before systemd 256.
-    services.logind.settings.Login = {
-      HandleLidSwitch = "ignore";
-      HandleLidSwitchExternalPower = "ignore";
-      HandleLidSwitchDocked = "ignore";
-    };
     # Select internationalisation properties.
     i18n = {
       # Select internationalisation properties.
