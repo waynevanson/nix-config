@@ -1,9 +1,23 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
+let
+  deepseek-key = config.sops.secrets.deepseek-token.path;
+  # Zed reads provider API keys from the process environment, so seed
+  # DEEPSEEK_API_KEY from the sops secret before launching it.
+  zed-editor = pkgs.symlinkJoin {
+    name = "zed-editor-with-deepseek-key";
+    paths = [ pkgs.zed-editor.fhs ];
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+    postBuild = ''
+      wrapProgram $out/bin/zeditor \
+        --run 'export DEEPSEEK_API_KEY="$(${pkgs.coreutils}/bin/tr -d "\n" < ${deepseek-key})"'
+    '';
+  };
+in
 {
   programs.zed-editor = {
     enable = true;
     # fhs build so Zed can find system libraries it dlopens at runtime.
-    package = pkgs.zed-editor.fhs;
+    package = zed-editor;
 
     extensions = [
       "biome"
@@ -211,4 +225,6 @@
       };
     };
   };
+
+  sops.secrets.deepseek-token.key = "deepseek/token";
 }
