@@ -1,11 +1,48 @@
-{ config, pkgs, ... }:
+{
+  config,
+  inputs,
+  pkgs,
+  system,
+  ...
+}:
 let
   deepseek-key = config.sops.secrets.deepseek-token.path;
+  # Build Zed from the flake input's own `packages.default` rather than
+  # nixpkgs, so the pinned `github:zed-industries/zed` revision is what runs.
+  zed = inputs.zed.packages.${system}.default;
   # Zed reads provider API keys from the process environment, so seed
   # DEEPSEEK_API_KEY from the sops secret before launching it.
+  #
+  # Wrapped in FHS so Zed can find system libraries it dlopens at runtime.
   zed-editor = pkgs.symlinkJoin {
     name = "zed-editor-with-deepseek-key";
-    paths = [ pkgs.zed-editor.fhs ];
+    paths = [
+      (pkgs.buildFHSEnv {
+        name = "zed-editor-fhs";
+        targetPkgs =
+          _: with pkgs; [
+            zed
+            alsa-lib
+            fontconfig
+            freetype
+            glib
+            libdrm
+            libgbm
+            libglvnd
+            libva
+            libxkbcommon
+            vulkan-loader
+            wayland
+            libx11
+            libxcomposite
+            libxdamage
+            libxext
+            libxfixes
+            libxrandr
+          ];
+        runScript = "zeditor";
+      }).env
+    ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
       wrapProgram $out/bin/zeditor \

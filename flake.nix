@@ -41,6 +41,11 @@
       url = "github:waynevanson/blog";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zed = {
+      url = "github:zed-industries/zed";
+      # home-manager evaluates against nixpkgs-unstable, so track that build.
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
   };
 
   outputs =
@@ -269,15 +274,17 @@
       homeConfigurations = createHomeConfigurations {
         inherit (self.homeModules) waynevanson;
       };
-      packages.${system} = (createPackages {
-        bitwig = ./packages/bitwig.nix;
-        catppuccin-forgejo-themes = ./packages/catppuccin-forgejo-themes;
-        codelens = ./packages/codelens;
-        pi-catppuccin-themes = ./packages/pi-catppuccin-themes;
-        pi-coding-agent = ./packages/pi-coding-agent;
-        pi-config-extensions = ./packages/pi-config-extensions;
-        pi-observational-memory = ./packages/pi-observational-memory;
-      });
+      packages.${system} = (
+        createPackages {
+          bitwig = ./packages/bitwig.nix;
+          catppuccin-forgejo-themes = ./packages/catppuccin-forgejo-themes;
+          codelens = ./packages/codelens;
+          pi-catppuccin-themes = ./packages/pi-catppuccin-themes;
+          pi-coding-agent = ./packages/pi-coding-agent;
+          pi-config-extensions = ./packages/pi-config-extensions;
+          pi-observational-memory = ./packages/pi-observational-memory;
+        }
+      );
       nixosModules = {
         custom = ./modules/custom;
         sops = ./modules/sops.nix;
