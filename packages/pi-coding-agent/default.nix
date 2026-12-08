@@ -7,16 +7,16 @@
 }:
 
 let
-  version = "1.7.0";
+  version = "1.8.0";
   upstream = fetchurl {
     url = "https://registry.npmjs.org/@earendil-works/pi-coding-agent/-/pi-coding-agent-${version}.tgz";
-    hash = "sha256-ywMf85t10EJ5fXSAM5h92cDlZzczlxcsC07WYdC/SCQ=";
+    hash = "sha256-MrC6bcFRpMo+9GOE56YoNd9aeF90+BugzxHXvipdtrw=";
   };
   # Published tarballs no longer ship a lockfile; upstream publishes this
   # install lock instead. See make-shrinkwrap.py.
   installLock = fetchurl {
     url = "https://raw.githubusercontent.com/earendil-works/pi/v${version}/packages/coding-agent/install-lock/package-lock.json";
-    hash = "sha256-taFdIfeAXLuzUWUgKhF3Z1tnWq33/Kc6S68k+BUn3II=";
+    hash = "sha256-miTr/Ry0ecjTovwlXi362Q9/iS1eXpKCADhoGOcFmo8=";
   };
   src =
     runCommand "pi-coding-agent-${version}-patched.tar.gz"
@@ -39,7 +39,7 @@ buildNpmPackage {
   inherit version src;
   sourceRoot = "package";
   npmDepsFetcherVersion = 2;
-  npmDepsHash = "sha256-Q5Bhjca5dK8YKhLFQzG9RkvILQlBcLwhnNKY7FW2BTo=";
+  npmDepsHash = "sha256-UIHJIcwtvx/PLdvfy9j0VQVJ7FDYfByB/wnSG3N4HZI=";
   dontNpmBuild = true;
   meta = {
     description = "Coding agent CLI with read, bash, edit, write tools and session management";
