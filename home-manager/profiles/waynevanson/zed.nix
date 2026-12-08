@@ -127,8 +127,15 @@
       };
       agent = {
         dock = "right";
+        default_model = {
+          provider = "deepseek";
+          model = "deepseek-flash";
+        };
         favorite_models = [ ];
         model_parameters = [ ];
+      };
+      language_models.deepseek = {
+        api_url = "https://api.deepseek.com/v1";
       };
       agent_servers = {
         pi-acp = {
