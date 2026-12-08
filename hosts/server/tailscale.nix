@@ -34,13 +34,39 @@
     after = [ "headscale-bootstrap.service" ];
   };
 
-  # Allow SSH from the tailnet. Port 22 is still open on every interface because
-  # `services.openssh.openFirewall` defaults to true (the `nix run .#server` app
-  # relies on that to reach the public address), so this rule only becomes the
-  # sole way in once the line below is uncommented — do that only after
-  # `tailscale status` lists the node on the server, because until the pre-auth
-  # key is real the public port is the only working session.
+  # Every port over the tailnet, and nothing beyond it.
+  #
+  # Ranges rather than `networking.firewall.trustedInterfaces`: trusting the
+  # interface would also skip the module's less obvious rules (it becomes a
+  # `-i tailscale0 -j ACCEPT` ahead of the checks, rather than a port list).
+  # A full-range allow is the same reachability with the firewall module still
+  # in charge of the interface.
+  #
+  # This covers SSH plus whatever a dev server binds (e.g. `pnpm run dev` on any
+  # port), so a new port no longer needs a config change. Services that bind
+  # loopback stay unreachable here regardless: the firewall does not decide
+  # whether a listener answers on the tailnet address, only whether packets are
+  # dropped. Reach the host as `server` / `server.ts.waynevanson.com`.
+  networking.firewall.interfaces.tailscale0 = {
+    allowedTCPPortRanges = [
+      {
+        from = 1;
+        to = 65535;
+      }
+    ];
+    allowedUDPPortRanges = [
+      {
+        from = 1;
+        to = 65535;
+      }
+    ];
+  };
+
+  # Port 22 is still open on every interface because `services.openssh.openFirewall`
+  # defaults to true (the `nix run .#server` app relies on that to reach the
+  # public address), so the tailnet rule is not yet the sole way in. Uncomment
+  # the line below only after `tailscale status` lists the node and `ssh server`
+  # works from the desktop — until then the public port is the only session.
   #
   # services.openssh.openFirewall = false;
-  networking.firewall.interfaces.tailscale0.allowedTCPPorts = [ 22 ];
 }
