@@ -39,6 +39,37 @@ in
       cli_default_open_behavior = "existing_window";
       load_direnv = "shell_hook";
       vim_mode = true;
+
+      # Remote development against the homelab over the tailnet (the same
+      # `server` MagicDNS name `ssh server` uses; see hosts/desktop/tailscale.nix).
+      #
+      # `port_forwards` is an `ssh -L`: port 5173 on this desktop's loopback is
+      # tunnelled to 127.0.0.1:5173 on the server. That is deliberately not
+      # `--host 0.0.0.0` on the dev server, which would expose it to every node
+      # on the tailnet; here only this machine can reach it.
+      #
+      # One entry, matching Vite's default port. If Vite has to fall back (port
+      # busy) it picks 5174 and this forward silently stops matching, so pin
+      # `server.port` + `server.strictPort` in the app's vite config.
+      #
+      # NOTE: home-manager writes this via `jq '$dynamic * $static'`, and jq's
+      # `*` replaces arrays instead of merging them. The Home-Manager-managed
+      # list therefore wins over anything Zed writes to settings.json, including
+      # connections added through the Remote Projects dialog. Edit the list here
+      # rather than in the UI, or the change is lost on the next activation.
+      ssh_connections = [
+        {
+          host = "server";
+          username = "waynevanson";
+          projects = [ { paths = [ "~/code" ]; } ];
+          port_forwards = [
+            {
+              local_port = 5173;
+              remote_port = 5173;
+            }
+          ];
+        }
+      ];
       ui_font_size = 16;
       buffer_font_size = 15;
       buffer_font_weight = 400;
@@ -88,15 +119,6 @@ in
           enabled = false;
           min_column = 1;
           padding = 1;
-        };
-      };
-
-      edit_predictions = {
-        mode = "subtle";
-        provider = "codestral";
-        codestral = {
-          model = "codestral-latest";
-          api_url = "https://codestral.mistral.ai";
         };
       };
 
