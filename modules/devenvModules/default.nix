@@ -1,0 +1,5 @@
+{
+  imports = [
+    ../spacetime/devenv.nix
+  ];
+}

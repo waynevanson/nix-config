@@ -4,7 +4,7 @@
 }:
 {
   imports = [
-    ../../modules
+    ../../nixosModules
     self.nixosModules.sops
     ./disko-configuration
     ./garage.nix

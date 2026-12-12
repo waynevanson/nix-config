@@ -19,7 +19,7 @@ let
         cosmic.enable = false;
         gnome.enable = true;
         # Keeps running (and stops scanning out) with the lid closed; see
-        # modules/preset/services/lid.nix.
+        # modules/nixosModules/preset/services/lid.nix.
         lid = {
           enable = true;
           # Locks the session so GNOME stops scanning out; costs an unlock
@@ -163,7 +163,7 @@ in
     ./juicefs.nix
     # Joins the self-hosted Headscale tailnet as node `nixos`.
     ./tailscale.nix
-    ../../modules
+    ../../nixosModules
     inputs.home-manager.nixosModules.default
     inputs.juicefs-nix.nixosModules.default
     self.nixosModules.sops

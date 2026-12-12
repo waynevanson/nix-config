@@ -78,7 +78,7 @@ in
       vim_mode = true;
 
       # Remote development against the homelab over the tailnet (the same
-      # `server` MagicDNS name `ssh server` uses; see hosts/desktop/tailscale.nix).
+      # `server` MagicDNS name `ssh server` uses; see modules/hostModules/desktop/tailscale.nix).
       #
       # `port_forwards` is an `ssh -L`: port 5173 on this desktop's loopback is
       # tunnelled to 127.0.0.1:5173 on the server. That is deliberately not

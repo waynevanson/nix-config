@@ -158,7 +158,7 @@
           repo_root=$(git rev-parse --show-toplevel)
           cd "$repo_root"
 
-          # sudo is passwordless for wheel on the server (hosts/server/system.nix).
+          # sudo is passwordless for wheel on the server (modules/hostModules/server/system.nix).
           key=$(${pkgs.openssh}/bin/ssh "$target" 'sudo cat /var/lib/headscale/preauth-key' | tr -d '\r')
 
           if [[ ! "$key" =~ ^hskey-auth-[A-Za-z0-9_-]{12}-[A-Za-z0-9_-]{64}$ ]]; then
@@ -264,9 +264,9 @@
         '';
       };
       nixosConfigurations = createNixosConfigurations {
-        bootable = ./hosts/bootable;
-        nixos = ./hosts/desktop;
-        server = ./hosts/server;
+        bootable = ./modules/hostModules/bootable;
+        nixos = ./modules/hostModules/desktop;
+        server = ./modules/hostModules/server;
       };
       homeModules = {
         waynevanson = ./home-manager/profiles/waynevanson;
@@ -286,12 +286,14 @@
         }
       );
       nixosModules = {
-        preset = ./modules/preset;
-        spacetime = ./modules/preset/services/spacetime.nix;
-        sops = ./modules/sops.nix;
+        default = ./modules/nixosModules;
+        preset = ./modules/nixosModules/preset;
+        spacetime = ./modules/spacetime/nixos.nix;
+        sops = ./modules/nixosModules/sops.nix;
       };
       devenvModules = {
-        spacetime = ./modules/devenv/spacetime.nix;
+        default = ./modules/devenvModules;
+        spacetime = ./modules/spacetime/devenv.nix;
       };
     };
 }

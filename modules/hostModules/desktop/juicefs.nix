@@ -1,13 +1,13 @@
 # System-level JuiceFS volume backed by the Garage S3 bucket `juicefs`.
 #
 # Layout:
-#   * metadata engine: PostgreSQL on the server (`hosts/server/postgresql.nix`),
+#   * metadata engine: PostgreSQL on the server (`modules/hostModules/server/postgresql.nix`),
 #     reached through nginx's TCP stream proxy on :2345 and authenticated with
 #     the dedicated `postgres.waynevanson.com` certificate. The previous SQLite
 #     database at /var/lib/juicefs/files.db is kept as a pre-migration rollback
 #     snapshot and is no longer mounted.
 #   * object storage: https://s3.waynevanson.com/juicefs (Garage, provisioned
-#     server-side by hosts/server/garage.nix).
+#     server-side by modules/hostModules/server/garage.nix).
 #   * mount: /home/waynevanson/mnt/files, owned by waynevanson. The service runs
 #     as the user instead of root, so JuiceFS creates files with the right
 #     ownership and no `allow_other` / uid/gid options are needed.
@@ -60,7 +60,7 @@ in
     content = ''
       ACCESS_KEY=${config.sops.placeholder.garage-desktop-access-key}
       SECRET_KEY=${config.sops.placeholder.garage-desktop-secret-key}
-      # Matches s3_region in hosts/server/garage.nix so request signing and the
+      # Matches s3_region in modules/hostModules/server/garage.nix so request signing and the
       # server agree.
       AWS_REGION=garage
       PGPASSWORD=${config.sops.placeholder.postgres-juicefs-password}

@@ -7,10 +7,10 @@
 # `server.ts.waynevanson.com` rather than over the public address.
 #
 # This is the only host that opts into automatic enrolment, and it is the only
-# one that safely can: `headscale-bootstrap.service` (hosts/server/headscale.nix)
+# one that safely can: `headscale-bootstrap.service` (modules/hostModules/server/headscale.nix)
 # mints the key on this machine, so there is no "wait for the control plane to
 # produce a key that only the control plane can produce" loop. Every other host
-# is enrolled by hand — see modules/preset/services/headscale-client.nix.
+# is enrolled by hand — see modules/nixosModules/preset/services/headscale-client.nix.
 { ... }:
 {
   preset.services.headscale-client = {

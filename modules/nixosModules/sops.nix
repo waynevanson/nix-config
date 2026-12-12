@@ -4,7 +4,7 @@
 {
   services.openssh.enable = true;
   sops = {
-    defaultSopsFile = ../.sops.secrets.yaml;
+    defaultSopsFile = ../../.sops.secrets.yaml;
     age.sshKeyPaths = lib.mkDefault [ ];
     secrets = {
       spaceship-client-id.key = "spaceship/client-id";
@@ -21,7 +21,7 @@
       # Reusable pre-auth key, only used by hosts that opt into automatic
       # enrolment (`preset.services.headscale-client.authKeyFile`). Headscale
       # mints it during activation (`headscale-bootstrap.service`,
-      # hosts/server/headscale.nix) and keeps it at
+      # modules/hostModules/server/headscale.nix) and keeps it at
       # /var/lib/headscale/preauth-key on the server; `nix run
       # .#headscale-preauth-key` copies it here. Nothing reads it by default, and
       # the server itself never does — it uses the key it generated.

@@ -18,7 +18,7 @@
 # `headscale-bootstrap` creates the owner and a reusable pre-auth key, and the
 # server's own tailscaled reads that key off disk. It is the one host where that
 # cannot deadlock, because it is also the host that mints keys. Every other host
-# is enrolled by hand — see modules/preset/services/headscale-client.nix for why.
+# is enrolled by hand — see modules/nixosModules/preset/services/headscale-client.nix for why.
 {
   config,
   pkgs,
@@ -137,7 +137,7 @@ in
   # without hairpinning out through the router.
   #
   # Before that: make sure the owner and a reusable pre-auth key exist, and leave
-  # the key on disk for this host's own tailscaled (`hosts/server/tailscale.nix`)
+  # the key on disk for this host's own tailscaled (`modules/hostModules/server/tailscale.nix`)
   # and for `nix run .#headscale-preauth-key` to copy into sops if another host
   # is ever opted into automatic enrolment.
   #

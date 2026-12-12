@@ -22,7 +22,7 @@
 }:
 let
   cfg = config.services.spacetime;
-  common = import ../spacetime/common.nix { inherit lib pkgs; };
+  common = import ./common.nix { inherit lib pkgs; };
 in
 {
   options.services.spacetime = common.options // {

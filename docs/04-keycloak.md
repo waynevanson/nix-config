@@ -1,7 +1,7 @@
 # Keycloak (`keycloak.waynevanson.com`)
 
 [Keycloak](https://www.keycloak.org/) provides OIDC/OAuth2/SAML for the other
-services on the server. It runs from `hosts/server/keycloak.nix`:
+services on the server. It runs from `modules/hostModules/server/keycloak.nix`:
 
 - nginx terminates TLS with the shared `waynevanson.com` certificate and
   reverse-proxies to `127.0.0.1:8080`.

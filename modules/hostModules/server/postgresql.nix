@@ -1,4 +1,4 @@
-# PostgreSQL backing the JuiceFS metadata engine (see hosts/desktop/juicefs.nix).
+# PostgreSQL backing the JuiceFS metadata engine (see modules/hostModules/desktop/juicefs.nix).
 #
 # Postgres listens on loopback only. The public entry point is TCP :2345,
 # forwarded by the router to this host. nginx's stream proxy pipes those bytes

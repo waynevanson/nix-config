@@ -11,7 +11,7 @@
 }:
 let
   cfg = config.services.spacetime;
-  common = import ../../spacetime/common.nix { inherit lib pkgs; };
+  common = import ./common.nix { inherit lib pkgs; };
 
   stateDir = "/var/lib/${cfg.stateDirectory}";
 in

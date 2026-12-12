@@ -63,7 +63,7 @@ unless you intend to rotate the server host key and sops recipients.
 ## Install via `nixos-anywhere`
 
 1. Install the server configuration over SSH. This partitions the target disks
-   according to `hosts/server/disko-configuration` and installs the flake.
+   according to `modules/hostModules/server/disko-configuration` and installs the flake.
 
 ```sh
 nix run github:nix-community/nixos-anywhere -- \
@@ -73,15 +73,15 @@ nix run github:nix-community/nixos-anywhere -- \
 ```
 
 If the target is new hardware, generate its hardware report first instead of
-reusing `hosts/server/facter.json`, and update the disk `device` paths in
-`hosts/server/disko-configuration` to match the new machine:
+reusing `modules/hostModules/server/facter.json`, and update the disk `device` paths in
+`modules/hostModules/server/disko-configuration` to match the new machine:
 
 ```sh
 nix run github:nix-community/nixos-anywhere -- \
   --flake .#server \
   --target-host root@<TARGET_IP> \
   -i ~/.ssh/id_ed25519 \
-  --generate-hardware-config nixos-facter hosts/server/facter.json
+  --generate-hardware-config nixos-facter modules/hostModules/server/facter.json
 ```
 
 2. When successful, remove USB and reboot.

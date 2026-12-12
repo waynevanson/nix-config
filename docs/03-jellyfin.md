@@ -1,7 +1,7 @@
 # Jellyfin (`jellyfin.waynevanson.com`)
 
 The server runs [Jellyfin](https://jellyfin.org)'s media server from
-`hosts/server/jellyfin.nix`. It listens on `:8096` for devices on the
+`modules/hostModules/server/jellyfin.nix`. It listens on `:8096` for devices on the
 LAN, and nginx reverse-proxies it on `https://jellyfin.waynevanson.com` using
 the shared `waynevanson.com` certificate.
 
@@ -93,7 +93,7 @@ worth it if the TV's own app turns out to be unusable.
 
 ## Public access
 
-The vhost is enabled in `hosts/server/jellyfin.nix` alongside the
+The vhost is enabled in `modules/hostModules/server/jellyfin.nix` alongside the
 `extraDomainNames` entry on the `waynevanson.com` certificate. To take it back
 LAN-only, remove those two blocks (the `:8096` listener and firewall rule stay).
 TCP 80/443 must be forwarded on the router (already needed for the other sites).

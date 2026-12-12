@@ -1,7 +1,7 @@
 # Headscale
 
 Self-hosted control plane for Tailscale clients on the server. See
-`hosts/server/headscale.nix` for the config.
+`modules/hostModules/server/headscale.nix` for the config.
 
 - Listens on `127.0.0.1:8085` in plain HTTP; nginx terminates TLS for
   `https://headscale.waynevanson.com` with the shared `waynevanson.com`
@@ -64,7 +64,7 @@ enrolled explicitly.
 
 ### The server enrols itself
 
-`headscale-bootstrap.service` in `hosts/server/headscale.nix` runs on every boot
+`headscale-bootstrap.service` in `modules/hostModules/server/headscale.nix` runs on every boot
 and once a day and:
 
 1. creates the user `waynevanson` if it is missing;
@@ -74,7 +74,7 @@ and once a day and:
    (root-only, inside the state directory, so it is in the backup set).
 
 The server's own `tailscaled` then enrols from that file
-(`hosts/server/tailscale.nix`), which is the one case with no ordering problem:
+(`modules/hostModules/server/tailscale.nix`), which is the one case with no ordering problem:
 the host minting the key is the host using it.
 
 ```sh
@@ -152,17 +152,17 @@ tailscale netcheck                          # DERP relay `waynevanson`, STUN :34
 ```
 
 VS Code Remote-SSH, Zed remote development and JetBrains Gateway all work off
-that host entry; `hosts/server/system.nix` enables `nix-ld` so the VS Code server
+that host entry; `modules/hostModules/server/system.nix` enables `nix-ld` so the VS Code server
 and extension binaries run on NixOS.
 
-SSH is allowed on `tailscale0` via `hosts/server/tailscale.nix`, but port 22 is
+SSH is allowed on `tailscale0` via `modules/hostModules/server/tailscale.nix`, but port 22 is
 currently open on **every** interface too (`services.openssh.openFirewall`
 defaults to true, which is what `nix run .#server` uses over the public
 address). Once `tailscale status` lists the node, set
-`services.openssh.openFirewall = false;` in `hosts/server/tailscale.nix` so the
+`services.openssh.openFirewall = false;` in `modules/hostModules/server/tailscale.nix` so the
 tailnet rule is the only way in. The desktop's key (`waynevanson@nixos`) is
 already in the server's `authorizedKeys`; a laptop with a different key needs it
-added to `hosts/server/system.nix`.
+added to `modules/hostModules/server/system.nix`.
 
 To reach the whole LAN (Jellyfin, the router, other machines) rather than just
 the server, make the server a subnet router instead: set
@@ -205,5 +205,5 @@ sudo headscale routes enable -r <route-id>
   Headscale outage cannot take DNS away from nginx/ACME. Clients still get
   MagicDNS.
 - OIDC login through the existing Keycloak (`keycloak.waynevanson.com`) is not
-  configured; it needs a client secret in sops (`modules/sops.nix`) plus
+  configured; it needs a client secret in sops (`modules/nixosModules/sops.nix`) plus
   `settings.oidc.issuer` / `client_id` / `client_secret_path`.
