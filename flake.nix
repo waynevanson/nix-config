@@ -130,6 +130,7 @@
           nixos-rebuild \
           $1 \
           --flake .#server \
+          --build-host 115.186.205.123 \
           --target-host 115.186.205.123 \
           --sudo
         '';
