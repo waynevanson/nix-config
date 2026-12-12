@@ -7,6 +7,7 @@
     ./garage-client-keys.nix
     ./headscale-client.nix
     ./lid.nix
+    ./spacetime.nix
     ./wordpress.nix
   ];
 }

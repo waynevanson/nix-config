@@ -287,7 +287,11 @@
       );
       nixosModules = {
         custom = ./modules/custom;
+        spacetime = ./modules/custom/services/spacetime.nix;
         sops = ./modules/sops.nix;
+      };
+      devenvModules = {
+        spacetime = ./modules/devenv/spacetime.nix;
       };
     };
 }
