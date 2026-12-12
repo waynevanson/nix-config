@@ -19,7 +19,7 @@
   ...
 }:
 let
-  cfg = config.custom.services.garage-client-keys;
+  cfg = config.preset.services.garage-client-keys;
 
   # `--read`, `--write`, `--owner`, ... from the submodule's permission flags.
   permFlags = perms: lib.concatStrings (lib.mapAttrsToList (n: v: lib.optionalString v " --${n}") perms);
@@ -87,7 +87,7 @@ let
   '';
 in
 {
-  options.custom.services.garage-client-keys = {
+  options.preset.services.garage-client-keys = {
     enable = lib.mkEnableOption "declarative Garage S3 keys and bucket permissions";
 
     package = lib.mkOption {
@@ -241,7 +241,7 @@ in
       map
         (bucket: {
           assertion = lib.all (name: cfg.keys ? ${name}) (lib.attrNames cfg.buckets.${bucket}.keys);
-          message = "custom.services.garage-client-keys: bucket `${bucket}` references a key that is not declared in `keys`";
+          message = "preset.services.garage-client-keys: bucket `${bucket}` references a key that is not declared in `keys`";
         })
         (lib.attrNames cfg.buckets)
       ++ map
@@ -249,7 +249,7 @@ in
           assertion = lib.all (
             name: lib.any (p: cfg.buckets.${bucket}.keys.${name}.${p}) [ "read" "write" "owner" ]
           ) (lib.attrNames cfg.buckets.${bucket}.keys);
-          message = "custom.services.garage-client-keys: bucket `${bucket}` allows a key with no permissions set";
+          message = "preset.services.garage-client-keys: bucket `${bucket}` allows a key with no permissions set";
         })
         (lib.attrNames cfg.buckets);
 

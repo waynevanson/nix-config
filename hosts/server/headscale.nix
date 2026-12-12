@@ -18,7 +18,7 @@
 # `headscale-bootstrap` creates the owner and a reusable pre-auth key, and the
 # server's own tailscaled reads that key off disk. It is the one host where that
 # cannot deadlock, because it is also the host that mints keys. Every other host
-# is enrolled by hand — see modules/custom/services/headscale-client.nix for why.
+# is enrolled by hand — see modules/preset/services/headscale-client.nix for why.
 {
   config,
   pkgs,

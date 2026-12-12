@@ -6,7 +6,7 @@
   ...
 }:
 let
-  cfg = config.custom.services.blog;
+  cfg = config.preset.services.blog;
 
   stateDir = "/var/lib/blog";
   repoDir = "${stateDir}/repo";
@@ -38,7 +38,7 @@ let
   '';
 in
 {
-  options.custom.services.blog = {
+  options.preset.services.blog = {
     enable = lib.mkEnableOption "Astro + Keystatic blog";
 
     domain = lib.mkOption {

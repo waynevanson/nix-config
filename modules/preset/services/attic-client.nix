@@ -8,7 +8,7 @@
 with lib;
 
 let
-  cfg = config.custom.services.attic-client;
+  cfg = config.preset.services.attic-client;
   configFile = pkgs.writeText "attic-config.toml" ''
     default-server = "${cfg.server.name}"
 
@@ -18,7 +18,7 @@ let
   '';
 in
 {
-  options.custom.services.attic-client = {
+  options.preset.services.attic-client = {
     enable = mkEnableOption "Attic client watch-store service";
     package = mkOption {
       type = types.package;

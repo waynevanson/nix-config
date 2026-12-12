@@ -1,6 +1,6 @@
 {
   imports = [
-    ./custom
+    ./preset
     ./nix.nix
     ./tmux.nix
   ];

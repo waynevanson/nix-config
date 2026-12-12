@@ -85,7 +85,7 @@ sudo tailscale status                      # expect: server  100.64.x.x
 
 ### Every other host is enrolled by hand, once
 
-`custom.services.headscale-client.authKeyFile` defaults to `null`, so the module
+`preset.services.headscale-client.authKeyFile` defaults to `null`, so the module
 starts `tailscaled` but generates **no** `tailscaled-autoconnect` unit: the node
 sits at `NeedsLogin` instead of retrying forever with a key that does not exist
 yet. Enrol it after the server is up:
@@ -118,7 +118,7 @@ nix run .#headscale-preauth-key      # ssh + `sudo cat` on the server, then `sop
 ```
 
 ```nix
-custom.services.headscale-client.authKeyFile =
+preset.services.headscale-client.authKeyFile =
   config.sops.secrets.headscale-preauth-key.path;
 ```
 
@@ -167,7 +167,7 @@ added to `hosts/server/system.nix`.
 To reach the whole LAN (Jellyfin, the router, other machines) rather than just
 the server, make the server a subnet router instead: set
 `services.tailscale.useRoutingFeatures = "server"` and pass
-`"--advertise-routes=<lan>/24"` in `custom.services.headscale-client.extraUpFlags`
+`"--advertise-routes=<lan>/24"` in `preset.services.headscale-client.extraUpFlags`
 on the server (plus `--accept-routes` on the desktop), then approve it:
 
 ```sh

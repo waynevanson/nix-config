@@ -8,7 +8,7 @@
 with lib;
 
 let
-  cfg = config.custom.services.wordpress;
+  cfg = config.preset.services.wordpress;
   wordpress = pkgs.stdenvNoCC.mkDerivation {
     pname = "wordpress-with-themes";
     version = pkgs.wordpress.version;
@@ -71,7 +71,7 @@ let
   }) cfg.instances;
 in
 {
-  options.custom.services.wordpress = {
+  options.preset.services.wordpress = {
     instances = mkOption {
       type = types.attrsOf (
         types.submodule {

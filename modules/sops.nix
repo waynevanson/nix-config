@@ -19,7 +19,7 @@
       keycloak-db-password.key = "keycloak/db-password";
       keycloak-admin-password.key = "keycloak/admin-password";
       # Reusable pre-auth key, only used by hosts that opt into automatic
-      # enrolment (`custom.services.headscale-client.authKeyFile`). Headscale
+      # enrolment (`preset.services.headscale-client.authKeyFile`). Headscale
       # mints it during activation (`headscale-bootstrap.service`,
       # hosts/server/headscale.nix) and keeps it at
       # /var/lib/headscale/preauth-key on the server; `nix run

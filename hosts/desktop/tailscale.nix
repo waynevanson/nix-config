@@ -21,7 +21,7 @@
 # reconnects on its own; only a reinstall loses it. See docs/05-headscale.md.
 { ... }:
 {
-  custom.services.headscale-client = {
+  preset.services.headscale-client = {
     enable = true;
 
     # MagicDNS is accepted by default, which is what resolves `server` through

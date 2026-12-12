@@ -10,10 +10,10 @@
 # one that safely can: `headscale-bootstrap.service` (hosts/server/headscale.nix)
 # mints the key on this machine, so there is no "wait for the control plane to
 # produce a key that only the control plane can produce" loop. Every other host
-# is enrolled by hand — see modules/custom/services/headscale-client.nix.
+# is enrolled by hand — see modules/preset/services/headscale-client.nix.
 { ... }:
 {
-  custom.services.headscale-client = {
+  preset.services.headscale-client = {
     enable = true;
 
     # Written by headscale-bootstrap.service. Not a pre-distributed secret: it

@@ -148,7 +148,7 @@
 
           # Export the pre-auth key the control plane minted for itself into
           # sops. Only needed when a host opts into automatic enrolment
-          # (`custom.services.headscale-client.authKeyFile` pointing at the sops
+          # (`preset.services.headscale-client.authKeyFile` pointing at the sops
           # secret); by default hosts enrol by hand, because a key can only be
           # produced by the server that validates it.
           #
@@ -175,7 +175,7 @@
           Stored headscale/preauth-key in .sops.secrets.yaml.
 
           No host reads it until its tailscale.nix sets
-            custom.services.headscale-client.authKeyFile =
+            preset.services.headscale-client.authKeyFile =
               config.sops.secrets.headscale-preauth-key.path;
           so this only affects hosts you have opted into automatic enrolment.
           EOF
@@ -286,8 +286,8 @@
         }
       );
       nixosModules = {
-        custom = ./modules/custom;
-        spacetime = ./modules/custom/services/spacetime.nix;
+        preset = ./modules/preset;
+        spacetime = ./modules/preset/services/spacetime.nix;
         sops = ./modules/sops.nix;
       };
       devenvModules = {

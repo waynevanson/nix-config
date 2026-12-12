@@ -5,10 +5,10 @@
   ...
 }:
 let
-  config' = config.custom.services.gnome;
+  config' = config.preset.services.gnome;
 in
 {
-  options.custom.services.gnome = {
+  options.preset.services.gnome = {
     enable = lib.mkEnableOption { };
   };
   config = lib.mkIf config'.enable {

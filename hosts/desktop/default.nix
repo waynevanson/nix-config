@@ -10,8 +10,8 @@ let
   hardware' = {
     hardware.facter.reportPath = ./facter.json;
   };
-  custom' = {
-    custom = {
+  preset' = {
+    preset = {
       # virtualisation.docker.enable = true;
       virtualisation.containerd.enable = true;
       services = {
@@ -19,7 +19,7 @@ let
         cosmic.enable = false;
         gnome.enable = true;
         # Keeps running (and stops scanning out) with the lid closed; see
-        # modules/custom/services/lid.nix.
+        # modules/preset/services/lid.nix.
         lid = {
           enable = true;
           # Locks the session so GNOME stops scanning out; costs an unlock
@@ -173,6 +173,6 @@ in
     system'
     user'
     homeManager'
-    custom'
+    preset'
   ];
 }

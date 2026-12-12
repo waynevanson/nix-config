@@ -5,10 +5,10 @@
   ...
 }:
 let
-  config' = config.custom.virtualisation.containerd;
+  config' = config.preset.virtualisation.containerd;
 in
 {
-  options.custom.virtualisation.containerd.enable = lib.mkEnableOption {
+  options.preset.virtualisation.containerd.enable = lib.mkEnableOption {
   };
   config = lib.mkIf config'.enable {
     virtualisation = {

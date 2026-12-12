@@ -1,5 +1,5 @@
 {
-  custom.services.blog = {
+  preset.services.blog = {
     enable = true;
     acmeHost = "waynevanson.com";
   };

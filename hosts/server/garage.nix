@@ -73,13 +73,13 @@ in
   };
 
   # Key material for the desktop's bucket-scoped S3 key lives in sops, so it can
-  # be provisioned in advance (see custom.services.garage-client-keys below)
+  # be provisioned in advance (see preset.services.garage-client-keys below)
   # instead of being created by hand once the host is up. The server's own
   # default key is not handed out to clients.
   sops.secrets.garage-desktop-access-key.key = "garage/desktop-access-key";
   sops.secrets.garage-desktop-secret-key.key = "garage/desktop-secret-key";
 
-  custom.services.garage-client-keys = {
+  preset.services.garage-client-keys = {
     enable = true;
 
     keys.desktop-files = {

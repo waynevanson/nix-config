@@ -9,7 +9,7 @@ the home server.
 
 ## How it works
 
-- `modules/custom/services/blog.nix` runs the Astro Node server built by the
+- `modules/preset/services/blog.nix` runs the Astro Node server built by the
   blog flake (`github:waynevanson/blog`).
 - `blog-checkout.timer` pulls `waynevanson/blog` into `/var/lib/blog/repo` every
   two minutes.

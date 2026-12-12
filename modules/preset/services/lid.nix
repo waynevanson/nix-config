@@ -5,10 +5,10 @@
   ...
 }:
 let
-  config' = config.custom.services.lid;
+  config' = config.preset.services.lid;
 in
 {
-  options.custom.services.lid = {
+  options.preset.services.lid = {
     enable = lib.mkEnableOption { };
     lockOnClose = lib.mkOption {
       type = lib.types.bool;

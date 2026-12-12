@@ -21,11 +21,11 @@
 # reinstall re-enrol itself.
 { config, lib, ... }:
 let
-  cfg = config.custom.services.headscale-client;
+  cfg = config.preset.services.headscale-client;
   loginServer = "https://headscale.waynevanson.com";
 in
 {
-  options.custom.services.headscale-client = {
+  options.preset.services.headscale-client = {
     enable = lib.mkEnableOption "joining the self-hosted Headscale tailnet";
 
     authKeyFile = lib.mkOption {

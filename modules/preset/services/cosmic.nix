@@ -4,10 +4,10 @@
   ...
 }:
 let
-  config' = config.custom.services.cosmic;
+  config' = config.preset.services.cosmic;
 in
 {
-  options.custom.services.cosmic = {
+  options.preset.services.cosmic = {
     enable = lib.mkEnableOption {
     };
   };
