@@ -55,6 +55,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = common.assertions cfg;
+
     users.groups.${cfg.group} = { };
     users.users.${cfg.user} = {
       isSystemUser = true;
@@ -85,13 +87,8 @@ in
         StateDirectoryMode = "0700";
 
         ExecStart = lib.escapeShellArgs (
-          common.startCommand {
-            inherit (cfg)
-              package
-              listenAddress
-              port
-              extraArgs
-              ;
+          common.mkStartCommand {
+            inherit cfg;
             dataDir = stateDir;
           }
         );

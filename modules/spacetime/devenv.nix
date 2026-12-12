@@ -38,6 +38,8 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    assertions = common.assertions cfg;
+
     packages = [ cfg.package ];
 
     processes.spacetimedb.exec = ''
@@ -45,13 +47,8 @@ in
       mkdir -p ${lib.escapeShellArg cfg.dataDir}
       exec ${
         lib.escapeShellArgs (
-          common.startCommand {
-            inherit (cfg)
-              package
-              listenAddress
-              port
-              extraArgs
-              ;
+          common.mkStartCommand {
+            inherit cfg;
             dataDir = cfg.dataDir;
           }
         )
