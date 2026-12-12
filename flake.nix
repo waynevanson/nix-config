@@ -8,9 +8,6 @@
     nixpkgs-unstable = {
       url = "github:nixos/nixpkgs/nixos-unstable";
     };
-    nixpkgs-forgejo-runner = {
-      url = "github:nixos/nixpkgs/ebbed83ea980369df17fef7c6820c8f5d26fc1e5";
-    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -268,7 +265,6 @@
       packages.${system} = (
         createPackages {
           bitwig = ./packages/bitwig.nix;
-          catppuccin-forgejo-themes = ./packages/catppuccin-forgejo-themes;
           codelens = ./packages/codelens;
           pi-catppuccin-themes = ./packages/pi-catppuccin-themes;
           pi-coding-agent = ./packages/pi-coding-agent;

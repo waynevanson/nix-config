@@ -238,22 +238,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-forgejo-runner": {
-      "locked": {
-        "lastModified": 1781457128,
-        "narHash": "sha256-3fgbowSSUAEsnUzANP3Nx2ZXu16nwLuhGSUM12EYugw=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ebbed83ea980369df17fef7c6820c8f5d26fc1e5",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "ebbed83ea980369df17fef7c6820c8f5d26fc1e5",
-        "type": "github"
-      }
-    },
     "nixpkgs-lib": {
       "locked": {
         "lastModified": 1769909678,
@@ -293,7 +277,6 @@
         "juicefs-nix": "juicefs-nix",
         "nixos-anywhere": "nixos-anywhere",
         "nixpkgs": "nixpkgs",
-        "nixpkgs-forgejo-runner": "nixpkgs-forgejo-runner",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "sops-nix": "sops-nix",
         "zed": "zed"
