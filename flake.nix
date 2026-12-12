@@ -28,10 +28,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
-    fenix = {
-      url = "github:nix-community/fenix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     juicefs-nix = {
       url = "github:abdulrahman1s/juicefs-nix";
       # Reuse our nixpkgs instead of pulling a second copy.
@@ -52,7 +48,6 @@
     {
       blog,
       disko,
-      fenix,
       home-manager,
       juicefs-nix,
       nixos-anywhere,
@@ -69,10 +64,6 @@
         config = {
           allowUnfree = true;
         };
-      };
-      rustToolchain = fenix.packages.${system}.fromToolchainFile {
-        file = ./rust-toolchain.toml;
-        sha256 = "sha256-gh/xTkxKHL4eiRXzWv8KP7vfjSk61Iq48x47BEDFgfk=";
       };
       createNixosConfigurations = nixpkgs.lib.mapAttrs (
         _hostname: hostModule:
@@ -129,7 +120,6 @@
           biome
           nixos-anywhere.packages.${system}.default
           disko.packages.${system}.default
-          rustToolchain
           sops
           ssh-to-age
           yq
