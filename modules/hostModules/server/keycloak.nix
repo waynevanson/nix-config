@@ -9,49 +9,20 @@
 # configured realm, client and user.
 {
   config,
-  lib,
-  pkgs,
   ...
 }:
-let
-  # `security.pki.caBundle` is NSS' ca-bundle.crt, which mixes plain
-  # "BEGIN CERTIFICATE" blocks with "BEGIN TRUSTED CERTIFICATE" ones. The
-  # latter carry OpenSSL trust attributes after the DER certificate, and the
-  # JDBC driver reads `sslrootcert` with
-  # `CertificateFactory.generateCertificates`, which aborts on them with
-  # `java.io.IOException: extra data at the end`. Round-tripping the bundle
-  # through PKCS#7 drops the attributes and leaves plain PEM the JVM accepts.
-  dbCaBundle = pkgs.runCommand "keycloak-db-ca-bundle.pem" {
-    nativeBuildInputs = [ pkgs.openssl ];
-  } ''
-    openssl crl2pkcs7 -nocrl -certfile ${config.security.pki.caBundle} \
-      | openssl pkcs7 -print_certs -out $out
-  '';
-in
 {
   services.keycloak = {
     enable = true;
 
-    # PostgreSQL is already running for JuiceFS. The NixOS module provisions the
-    # `keycloak` role and database itself (keycloakPostgreSQLInit) and reads the
-    # role password from this file, so no manual `ensureDatabases` entry.
-    #
-    # `host` must stay `localhost`: the module only creates the role/database
-    # when it is the default (or when `createLocally` is set explicitly). Both
-    # loopback addresses are allowed to log in over TLS in `postgresql.nix`,
-    # because `localhost` may resolve to `::1` for the JVM.
+    # PostgreSQL is already running for JuiceFS. The module creates the
+    # `keycloak` role and database itself, and Keycloak connects as its own
+    # system user over the local socket (`/run/postgresql`), which `postgresql.nix`
+    # authenticates with `peer`. No database password is needed: the role is
+    # only reachable by the keycloak service's dynamic user.
     database = {
       type = "postgresql";
-      host = "localhost";
       createLocally = true;
-      # `postgresql.nix` only accepts TLS connections (`hostssl` in
-      # authentication). The loopback certificate is issued by Let's Encrypt, so
-      # a system CA bundle validates it; hostname verification is off
-      # (`sslmode=verify-ca`), which is what lets `localhost` use a certificate
-      # for postgres.waynevanson.com.
-      useSSL = true;
-      caCert = dbCaBundle;
-      passwordFile = config.sops.secrets.keycloak-db-password.path;
     };
 
     settings = {
@@ -67,7 +38,7 @@ in
 
       # Only read on the very first start, while the master realm has no users.
       # `initialAdminPassword` would put the password in the world-readable Nix
-      # store, so it comes from sops like the database password.
+      # store, so it comes from sops instead.
       bootstrap-admin-username = "admin";
       bootstrap-admin-password = {
         _secret = config.sops.secrets.keycloak-admin-password.path;
@@ -75,13 +46,8 @@ in
     };
   };
 
-  # Both passwords are sops secrets. The init unit reads the database password
-  # before Keycloak can start, Keycloak itself reads the bootstrap password.
-  systemd.services.keycloakPostgreSQLInit = {
-    wants = [ "sops-install-secrets.service" ];
-    after = [ "sops-install-secrets.service" ];
-  };
-
+  # The bootstrap admin password is a sops secret, so the service has to wait
+  # for the secrets to be installed before it starts.
   systemd.services.keycloak = {
     wants = [ "sops-install-secrets.service" ];
     after = [ "sops-install-secrets.service" ];

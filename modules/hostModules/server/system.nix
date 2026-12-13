@@ -26,9 +26,11 @@ in
   sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
 
   environment.systemPackages = with pkgs; [
+    # S3 client for Garage; minio-client is abandoned and marked insecure
+    # upstream, and awscli2 is the recommended replacement.
+    awscli2
     git
     lvm2
-    minio-client
     smartmontools
   ];
 

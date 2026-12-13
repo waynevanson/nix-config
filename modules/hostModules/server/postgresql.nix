@@ -44,8 +44,8 @@
       local   all all            peer
       # The superuser is only reachable through the unix socket (peer auth),
       # never over TCP - including through the nginx tunnel. Both loopback
-      # addresses are listed because Keycloak's JDBC driver may resolve
-      # `localhost` to either one.
+      # addresses are listed because local clients may resolve `localhost` to
+      # either one.
       hostssl all postgres 127.0.0.1/32 reject
       hostssl all postgres ::1/128      reject
       hostssl all all      127.0.0.1/32 scram-sha-256
