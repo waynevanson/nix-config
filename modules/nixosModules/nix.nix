@@ -4,6 +4,9 @@
       "nix-command"
       "flakes"
     ];
+    # Treat an unreachable self-hosted cache as a warning and build locally
+    # rather than failing the whole build; Nix's default is false.
+    fallback = true;
     substituters = [
       "https://atticd.waynevanson.com/default"
       "https://nix-community.cachix.org"
