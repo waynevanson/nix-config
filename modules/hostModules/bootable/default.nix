@@ -12,7 +12,7 @@ in
     "${modulesPath}/installer/cd-dvd/channel.nix"
     # Same substituters, trusted keys, and experimental features as the other
     # hosts, so nixos-anywhere can pull from the Attic cache.
-    ../../nixosModules/nix.nix
+    ../../nixosModules/preset/nix.nix
   ];
 
   # nixos-anywhere can connect as root or as waynevanson; both use the same

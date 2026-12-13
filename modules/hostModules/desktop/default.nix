@@ -166,7 +166,7 @@ in
     ../../nixosModules
     inputs.home-manager.nixosModules.default
     inputs.juicefs-nix.nixosModules.default
-    self.nixosModules.sops
+    ../../sops.nix
     hardware'
     printing'
     host'

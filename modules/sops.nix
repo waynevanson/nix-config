@@ -4,7 +4,7 @@
 {
   services.openssh.enable = true;
   sops = {
-    defaultSopsFile = ../../.sops.secrets.yaml;
+    defaultSopsFile = ../.sops.secrets.yaml;
     age.sshKeyPaths = lib.mkDefault [ ];
     secrets = {
       spaceship-client-id.key = "spaceship/client-id";

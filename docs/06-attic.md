@@ -16,7 +16,7 @@ client ──TLS──> nginx (atticd.waynevanson.com) ──> atticd ──> Ga
   `atticd-bootstrap` unit that creates and signs the public `default` cache.
 - `modules/hostModules/server/garage.nix` — creates the `attic` bucket and the
   dedicated `atticd` Garage key.
-- `modules/nixosModules/nix.nix` — adds the cache to `substituters` and trusts
+- `modules/nixosModules/preset/nix.nix` — adds the cache to `substituters` and trusts
   its public signing key on every host.
 - `modules/nixosModules/preset/services/attic-client.nix` — the `watch-store`
   service that pushes locally built paths to the cache.
@@ -60,7 +60,7 @@ attic push default /nix/store/<path>
 
 Do not run `attic use` on a host managed by this flake: it rewrites
 `nix.conf` imperatively. The substituter and public key are already declared in
-`modules/nixosModules/nix.nix`.
+`modules/nixosModules/preset/nix.nix`.
 
 ## Tokens
 
@@ -89,7 +89,7 @@ Changing `atticd/secret` invalidates every existing token.
 
 Attic signs each narinfo with an Ed25519 key. The private key is imported from
 sops when `atticd-bootstrap` runs, and its public half is listed in
-`modules/nixosModules/nix.nix`:
+`modules/nixosModules/preset/nix.nix`:
 
 ```
 default-1:1JLrgCaO1w9RNfeCr22K2Qx66YyIWgGLg6fznHxTA2A=

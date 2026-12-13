@@ -205,5 +205,5 @@ sudo headscale routes enable -r <route-id>
   Headscale outage cannot take DNS away from nginx/ACME. Clients still get
   MagicDNS.
 - OIDC login through the existing Keycloak (`keycloak.waynevanson.com`) is not
-  configured; it needs a client secret in sops (`modules/nixosModules/sops.nix`) plus
+  configured; it needs a client secret in sops (`modules/sops.nix`) plus
   `settings.oidc.issuer` / `client_id` / `client_secret_path`.

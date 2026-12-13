@@ -270,7 +270,6 @@
         default = ./modules/nixosModules;
         preset = ./modules/nixosModules/preset;
         spacetime = ./modules/spacetime/nixos.nix;
-        sops = ./modules/nixosModules/sops.nix;
       };
       devenvModules = {
         default = ./modules/devenvModules;

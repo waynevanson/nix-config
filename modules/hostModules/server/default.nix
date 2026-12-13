@@ -1,11 +1,10 @@
 {
-  self,
   ...
 }:
 {
   imports = [
     ../../nixosModules
-    self.nixosModules.sops
+    ../../sops.nix
     ./disko-configuration
     ./atticd.nix
     ./garage.nix
