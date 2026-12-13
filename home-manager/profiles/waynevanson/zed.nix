@@ -14,11 +14,20 @@ let
   # DEEPSEEK_API_KEY from the sops secret before launching it.
   #
   # Wrapped in FHS so Zed can find system libraries it dlopens at runtime.
+  #
+  # `buildFHSEnv` now returns a runnable derivation directly. Its `.env`
+  # attribute only exists for interactive `nix-shell` sessions and
+  # deliberately fails when built ("User chroot 'env' attributes are
+  # intended for interactive nix-shell sessions, not for building!"), so do
+  # not select it.
   zed-editor = pkgs.symlinkJoin {
     name = "zed-editor-with-deepseek-key";
     paths = [
       (pkgs.buildFHSEnv {
         name = "zed-editor-fhs";
+        # Defaults to `name`, which would produce bin/zed-editor-fhs; the
+        # wrapProgram below expects bin/zeditor.
+        executableName = "zeditor";
         targetPkgs =
           _: with pkgs; [
             zed
@@ -41,7 +50,7 @@ let
             libxrandr
           ];
         runScript = "zeditor";
-      }).env
+      })
     ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
     postBuild = ''
