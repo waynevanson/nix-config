@@ -48,6 +48,7 @@ in
   # Read directly by the mount wrapper (META_PASSWORD) and rendered into the
   # environment file (PGPASSWORD), so it must be readable by the mount user.
   sops.secrets.postgres-juicefs-password = {
+    key = "postgres/juicefs-password";
     owner = user;
     mode = "0400";
   };

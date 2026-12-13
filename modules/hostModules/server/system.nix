@@ -23,7 +23,10 @@ in
   # .sops.yaml encrypts to this host key's age recipient. Preserve it across
   # reinstalls with `nixos-anywhere --copy-host-keys`, otherwise NixOS will
   # generate a new key and sops secrets will no longer decrypt.
-  sops.age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  sops = {
+    defaultSopsFile = ../../../.sops.secrets.yaml;
+    age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
+  };
 
   environment.systemPackages = with pkgs; [
     # S3 client for Garage; minio-client is abandoned and marked insecure

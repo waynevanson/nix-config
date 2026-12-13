@@ -54,7 +54,10 @@
 
     ensureDatabases = [ "juicefs" ];
     ensureUsers = [
-      { name = "juicefs"; ensureDBOwnership = true; }
+      {
+        name = "juicefs";
+        ensureDBOwnership = true;
+      }
     ];
   };
 
@@ -72,10 +75,17 @@
   # write the copy that `postRun` installs. The parent always exists, whereas a
   # ReadWritePaths= entry for a not-yet-created directory makes the unit fail.
   systemd.services."acme-order-renew-postgres.waynevanson.com".serviceConfig.ReadWritePaths =
-    lib.mkAfter [ "/var/lib/postgresql" ];
+    lib.mkAfter
+      [ "/var/lib/postgresql" ];
 
   # ensureUsers creates LOGIN roles but no passwords; apply them from sops on
   # every boot. `postgresql-setup` is what creates the roles/databases.
+  sops.secrets = {
+    postgres-juicefs-password.key = "postgres/juicefs-password";
+    spaceship-client-id.key = "spaceship/client-id";
+    spaceship-client-secret.key = "spaceship/client-secret";
+  };
+
   sops.templates."postgres-roles.sql".content = ''
     ALTER ROLE juicefs PASSWORD '${config.sops.placeholder.postgres-juicefs-password}';
   '';
@@ -85,7 +95,10 @@
 
   systemd.services.postgresql-roles = {
     description = "Apply PostgreSQL role passwords from sops";
-    after = [ "postgresql-setup.service" "sops-install-secrets.service" ];
+    after = [
+      "postgresql-setup.service"
+      "sops-install-secrets.service"
+    ];
     requires = [ "postgresql-setup.service" ];
     wantedBy = [ "multi-user.target" ];
     serviceConfig = {

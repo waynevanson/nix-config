@@ -149,8 +149,14 @@ let
       efi.canTouchEfiVariables = true;
       systemd-boot.enable = true;
     };
+    services.openssh.enable = true;
     sops = {
-      age.keyFile = "/home/waynevanson/.config/sops/age/keys.txt";
+      defaultSopsFile = ../../../.sops.secrets.yaml;
+      age = {
+        # The desktop decrypts with the user's age key, not the host SSH key.
+        keyFile = "/home/waynevanson/.config/sops/age/keys.txt";
+        sshKeyPaths = [ ];
+      };
     };
   };
 in
@@ -166,7 +172,6 @@ in
     ../../nixosModules
     inputs.home-manager.nixosModules.default
     inputs.juicefs-nix.nixosModules.default
-    ../../sops.nix
     hardware'
     printing'
     host'

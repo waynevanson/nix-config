@@ -18,6 +18,13 @@ in
     "*.s3.waynevanson.com"
   ];
 
+  # Garage's own S3 and RPC credentials.
+  sops.secrets = {
+    garage-rpc-secret.key = "garage/rpc-secret";
+    garage-access-key.key = "garage/access-key";
+    garage-secret-key.key = "garage/secret-key";
+  };
+
   sops.templates.garage-environment-file = {
     content = ''
       GARAGE_RPC_SECRET=${config.sops.placeholder.garage-rpc-secret}

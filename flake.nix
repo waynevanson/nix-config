@@ -161,7 +161,8 @@
           cat <<EOF
           Stored headscale/preauth-key in .sops.secrets.yaml.
 
-          No host reads it until its tailscale.nix sets
+          No host reads it until its tailscale.nix declares the secret and sets
+            sops.secrets.headscale-preauth-key.key = "headscale/preauth-key";
             preset.services.headscale-client.authKeyFile =
               config.sops.secrets.headscale-preauth-key.path;
           so this only affects hosts you have opted into automatic enrolment.

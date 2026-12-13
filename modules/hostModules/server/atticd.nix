@@ -42,9 +42,14 @@ in
   sops = {
     # The cache signing key is imported by atticd-bootstrap below, so the public
     # key in modules/nixosModules/preset/nix.nix stays valid across reinstalls.
-    secrets.atticd-cache-signing-key = {
-      key = "atticd/cache-signing-key";
-      restartUnits = [ "atticd-bootstrap.service" ];
+    secrets = {
+      atticd-secret.key = "atticd/secret";
+      # Read by the attic-client watch-store service enabled below.
+      attic-client-token.key = "attic-client/token";
+      atticd-cache-signing-key = {
+        key = "atticd/cache-signing-key";
+        restartUnits = [ "atticd-bootstrap.service" ];
+      };
     };
 
     templates.atticd-environment-file = {

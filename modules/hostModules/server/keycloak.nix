@@ -46,6 +46,8 @@
     };
   };
 
+  sops.secrets.keycloak-admin-password.key = "keycloak/admin-password";
+
   # The bootstrap admin password is a sops secret, so the service has to wait
   # for the secrets to be installed before it starts.
   systemd.services.keycloak = {

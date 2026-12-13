@@ -3,6 +3,11 @@
   ...
 }:
 {
+  sops.secrets = {
+    spaceship-client-id.key = "spaceship/client-id";
+    spaceship-client-secret.key = "spaceship/client-secret";
+  };
+
   security.acme = {
     acceptTerms = true;
     defaults.email = "waynevanson@gmail.com";

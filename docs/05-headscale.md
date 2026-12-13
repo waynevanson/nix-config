@@ -118,6 +118,8 @@ nix run .#headscale-preauth-key      # ssh + `sudo cat` on the server, then `sop
 ```
 
 ```nix
+sops.secrets.headscale-preauth-key.key = "headscale/preauth-key";
+
 preset.services.headscale-client.authKeyFile =
   config.sops.secrets.headscale-preauth-key.path;
 ```
@@ -205,5 +207,5 @@ sudo headscale routes enable -r <route-id>
   Headscale outage cannot take DNS away from nginx/ACME. Clients still get
   MagicDNS.
 - OIDC login through the existing Keycloak (`keycloak.waynevanson.com`) is not
-  configured; it needs a client secret in sops (`modules/sops.nix`) plus
+  configured; it needs a client secret in sops (`modules/hostModules/server/keycloak.nix`) plus
   `settings.oidc.issuer` / `client_id` / `client_secret_path`.
