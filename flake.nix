@@ -21,7 +21,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     home-manager = {
-      # todo: 26.05 doesn't contain pi agent.
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
@@ -266,10 +265,6 @@
         createPackages {
           bitwig = ./packages/bitwig.nix;
           codelens = ./packages/codelens;
-          pi-catppuccin-themes = ./packages/pi-catppuccin-themes;
-          pi-coding-agent = ./packages/pi-coding-agent;
-          pi-config-extensions = ./packages/pi-config-extensions;
-          pi-observational-memory = ./packages/pi-observational-memory;
         }
       );
       nixosModules = {

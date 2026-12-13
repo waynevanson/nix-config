@@ -219,11 +219,6 @@ in
       language_models.deepseek = {
         api_url = "https://api.deepseek.com/v1";
       };
-      agent_servers = {
-        pi-acp = {
-          type = "registry";
-        };
-      };
 
       lsp.vtsls = {
         enable_lsp_tasks = true;
