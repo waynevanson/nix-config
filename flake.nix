@@ -264,7 +264,6 @@
       packages.${system} = (
         createPackages {
           bitwig = ./packages/bitwig.nix;
-          codelens = ./packages/codelens;
         }
       );
       nixosModules = {
