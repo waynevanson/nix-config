@@ -7,6 +7,7 @@
     ../../nixosModules
     self.nixosModules.sops
     ./disko-configuration
+    ./atticd.nix
     ./garage.nix
     ./headscale.nix
     ./jellyfin.nix

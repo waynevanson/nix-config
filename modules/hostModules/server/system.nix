@@ -12,7 +12,6 @@ let
   #
   # Deliberately absent:
   # - www.waynevanson.com: no vhost, and the certificate does not cover it.
-  # - atticd.waynevanson.com: nothing on this host answers for it.
   # - *.s3.waynevanson.com: Garage is configured path-style only, so presigned
   #   URLs use the s3.waynevanson.com host below.
   loopbackNames = lib.attrNames config.services.nginx.virtualHosts ++ [

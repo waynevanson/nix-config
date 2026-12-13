@@ -72,19 +72,35 @@ in
     };
   };
 
-  # Key material for the desktop's bucket-scoped S3 key lives in sops, so it can
-  # be provisioned in advance (see preset.services.garage-client-keys below)
+  # Key material for the bucket-scoped S3 keys lives in sops, so it can be
+  # provisioned in advance (see preset.services.garage-client-keys below)
   # instead of being created by hand once the host is up. The server's own
   # default key is not handed out to clients.
   sops.secrets.garage-desktop-access-key.key = "garage/desktop-access-key";
   sops.secrets.garage-desktop-secret-key.key = "garage/desktop-secret-key";
+  sops.secrets.garage-atticd-access-key = {
+    key = "garage/atticd-access-key";
+    restartUnits = [ "garage-client-keys.service" ];
+  };
+  sops.secrets.garage-atticd-secret-key = {
+    key = "garage/atticd-secret-key";
+    restartUnits = [ "garage-client-keys.service" ];
+  };
 
   preset.services.garage-client-keys = {
     enable = true;
 
-    keys.desktop-files = {
-      accessKeyFile = config.sops.secrets.garage-desktop-access-key.path;
-      secretKeyFile = config.sops.secrets.garage-desktop-secret-key.path;
+    keys = {
+      desktop-files = {
+        accessKeyFile = config.sops.secrets.garage-desktop-access-key.path;
+        secretKeyFile = config.sops.secrets.garage-desktop-secret-key.path;
+      };
+
+      # atticd's S3 credentials. It only needs access to its own bucket.
+      atticd = {
+        accessKeyFile = config.sops.secrets.garage-atticd-access-key.path;
+        secretKeyFile = config.sops.secrets.garage-atticd-secret-key.path;
+      };
     };
 
     # The desktop only ever talks to its own bucket, so it gets no admin/owner
@@ -102,6 +118,16 @@ in
     buckets.juicefs = {
       create = true;
       keys.desktop-files = {
+        read = true;
+        write = true;
+      };
+    };
+
+    # Attic's NAR chunks live here. atticd owns the bucket; nothing else should
+    # read or write it.
+    buckets.attic = {
+      create = true;
+      keys.atticd = {
         read = true;
         write = true;
       };
