@@ -81,6 +81,10 @@ in
           Environment = [
             "HOME=/var/lib/attic-client"
             "XDG_CONFIG_HOME=/var/lib/attic-client/.config"
+            # Open the store through the daemon. Opening the local store
+            # directly holds its shared big-lock for the process lifetime, which
+            # blocks schema upgrades and garbage collection.
+            "NIX_REMOTE=daemon"
           ];
           EnvironmentFile = config.sops.templates.attic-client-environment.path;
           ExecStartPre = pkgs.writeShellScript "attic-client-config" ''
@@ -89,6 +93,9 @@ in
           '';
           ExecStart = "${cfg.package}/bin/attic watch-store ${escapeShellArg cfg.cache}";
           Restart = "on-failure";
+          # Avoid burning through systemd's default start limit when the cache
+          # or its certificate is temporarily unavailable.
+          RestartSec = "10s";
         };
       };
     };
