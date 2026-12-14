@@ -34,6 +34,11 @@ in
     awscli2
     git
     lvm2
+    # Language servers for Zed's Nix extension and Node for its JS-based
+    # extensions, available to remote sessions on this host.
+    nil
+    nixd
+    nodejs_22
     smartmontools
   ];
 
@@ -42,9 +47,10 @@ in
       enable = true;
       silent = true;
     };
-    # VS Code's remote server and its extensions (`ripgrep`, node addons, Go/Rust
-    # tooling installed by extensions) are prebuilt glibc binaries that expect
-    # /lib64/ld-linux-x86-64.so.2. nix-ld supplies that shim.
+    # Prebuilt binaries fetched at runtime (VS Code's remote server and its
+    # extensions, Zed's downloaded Node and language-server helpers) are glibc
+    # binaries that expect /lib64/ld-linux-x86-64.so.2. nix-ld supplies that
+    # shim; the libraries cover libstdc++/libgcc, OpenSSL and zlib.
     nix-ld = {
       enable = true;
       libraries = with pkgs; [

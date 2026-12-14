@@ -9,6 +9,7 @@
   imports = [
     ./oh-my-posh
     ./sccache.nix
+    ./ssh.nix
     ./zed.nix
     inputs.sops-nix.homeManagerModules.sops
   ];
