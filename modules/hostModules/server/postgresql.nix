@@ -86,8 +86,16 @@
     spaceship-client-secret.key = "spaceship/client-secret";
   };
 
+  # JuiceFS keeps SQL sessions open, and PgBouncer runs in session pooling mode.
+  # If a client disappears without a clean TCP close (network restart, forced
+  # mount stop), PgBouncer can leave the corresponding Postgres backend idle in
+  # transaction indefinitely. That backend keeps its locks, and because JuiceFS
+  # migrates its schema at mount time (`ALTER TABLE ...`), every later mount
+  # blocks behind it. JuiceFS' transactions are short-lived, so reclaim leaked
+  # ones instead of letting them wedge the metadata engine.
   sops.templates."postgres-roles.sql".content = ''
     ALTER ROLE juicefs PASSWORD '${config.sops.placeholder.postgres-juicefs-password}';
+    ALTER ROLE juicefs SET idle_in_transaction_session_timeout = '10min';
   '';
   sops.templates."postgres-roles.sql".owner = "postgres";
   sops.templates."postgres-roles.sql".mode = "0400";
