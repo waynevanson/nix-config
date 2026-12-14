@@ -7,13 +7,11 @@
     ./disko-configuration
     ./atticd.nix
     ./garage.nix
-    ./headscale.nix
     ./jellyfin.nix
     ./keycloak.nix
     ./blog.nix
     ./postgresql.nix
     ./system.nix
-    ./tailscale.nix
     ./web.nix
   ];
 

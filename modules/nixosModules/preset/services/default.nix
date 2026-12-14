@@ -5,7 +5,6 @@
     ./cosmic.nix
     ./gnome.nix
     ./garage-client-keys.nix
-    ./headscale-client.nix
     ./lid.nix
     ./wordpress.nix
   ];
