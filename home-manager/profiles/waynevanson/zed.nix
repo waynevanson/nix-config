@@ -50,6 +50,14 @@ let
             libxrandr
           ];
         runScript = "zeditor";
+        # buildFHSEnv only exposes bin/ in its outer output; the upstream
+        # package's share/ (desktop entry and icons) stays buried in the
+        # internal rootfs unless re-exported. Upstream's .desktop file also
+        # runs `zed`, while executableName only creates `zeditor`.
+        extraInstallCommands = ''
+          ln -s ${zed}/share $out/share
+          ln -s zeditor $out/bin/zed
+        '';
       })
     ];
     nativeBuildInputs = [ pkgs.makeWrapper ];
