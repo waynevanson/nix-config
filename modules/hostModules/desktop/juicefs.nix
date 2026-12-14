@@ -13,12 +13,15 @@
 #     ownership and no `allow_other` / uid/gid options are needed.
 {
   config,
+  lib,
+  pkgs,
   ...
 }:
 let
   user = "waynevanson";
   group = "users";
   volume = "files";
+  mountPoint = "/home/${user}/mnt/${volume}";
   metaDb = "juicefs";
   metaDir = "/var/lib/juicefs";
   envTemplate = "juicefs-${volume}-env";
@@ -80,7 +83,7 @@ in
     # environment file below) both carry the same secret, covering whichever
     # one JuiceFS' pgx driver consults.
     metaPasswordFile = config.sops.secrets.postgres-juicefs-password.path;
-    mountPoint = "/home/${user}/mnt/${volume}";
+    inherit mountPoint;
     user = user;
     group = group;
 
@@ -100,6 +103,31 @@ in
     backupMeta = "1h";
 
     environmentFile = config.sops.templates.${envTemplate}.path;
+  };
+
+  # `services.juicefs` only orders the mount against `network-online.target`.
+  # During a switch that restarts NetworkManager, that target stays active
+  # while connectivity is gone, so the mount can start with "network is
+  # unreachable" and its unbounded ExecStartPost wait then holds the start job
+  # until TimeoutStartSec (90s). Pull NetworkManager's wait-online unit into
+  # the mount's transaction and order after it so the mount only starts once
+  # the network is back; bound the mountpoint wait so genuine failures fail
+  # fast and can be retried.
+  systemd.services."juicefs-${volume}" = {
+    wants = [ "NetworkManager-wait-online.service" ];
+    after = [ "NetworkManager-wait-online.service" ];
+    serviceConfig.ExecStartPost = lib.mkForce (
+      pkgs.writeShellScript "juicefs-wait-${volume}" ''
+        for ((i = 0; i < 150; i++)); do
+          if ${lib.getExe' pkgs.util-linux "mountpoint"} -q ${lib.escapeShellArg mountPoint}; then
+            exit 0
+          fi
+          sleep 0.2
+        done
+        echo "timed out waiting for ${mountPoint} to become a mountpoint" >&2
+        exit 1
+      ''
+    );
   };
 }
 
