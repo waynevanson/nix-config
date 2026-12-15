@@ -95,3 +95,20 @@ ssh waynevanson@<TARGET_IP> -p 8022
 ## Updates
 
 Probably just the same command as before but without the hardware config and find a way to ensure disko doesn't format. I don't think it would with existing machines.
+
+## SpacetimeDB devenv module
+
+`modules/spacetime` provides a SpacetimeDB standalone service for devenv and
+NixOS. The devenv module starts the local node, exposes `spacetime-*` command
+wrappers, and enables WebAssembly build tooling through
+`services.spacetime.wasm.*` (`wasm-opt` with the compact-imports workaround by
+default, plus an optional `wasm-bindgen-cli` package).
+
+Consume the input-free subflake so Nix does not recursively fetch the root
+flake's NixOS and home-manager inputs:
+
+```nix
+inputs.spacetime.url = "github:waynevanson/nix-config?dir=modules/spacetime";
+```
+
+Then import `inputs.spacetime.devenvModules.spacetime`.

@@ -19,6 +19,13 @@
 # OR
 #   nixpkgs:
 #     permitted_unfree_packages: [ "spacetimedb" ]
+#
+# To consume this module without recursively fetching the rest of nix-config's
+# flake inputs, point at the input-free subflake instead:
+#
+#   inputs.spacetime.url = "github:waynevanson/nix-config?dir=modules/spacetime";
+#
+# and import `inputs.spacetime.devenvModules.spacetime`.
 {
   config,
   lib,
@@ -129,6 +136,21 @@ let
       exec = if builtins.elem name serverCommands then mkServerCommand name else mkPlainCommand name;
     }
   ) commandDescriptions;
+
+  # `spacetime build` (and therefore `spacetime dev`/`publish`) runs
+  # `wasm-opt -all -g -O2` when it finds `wasm-opt` on PATH. Recent binaryen
+  # enables compact imports under `-all`, which SpacetimeDB's module inspector
+  # rejects, so append the opt-out after the caller's arguments.
+  wasmOptFlags =
+    cfg.wasm.wasmOptFlags ++ lib.optional cfg.wasm.disableCompactImports "--disable-compact-imports";
+
+  wasmOpt = pkgs.writeShellScriptBin "wasm-opt" ''
+    exec ${lib.getExe' cfg.wasm.binaryen "wasm-opt"} "$@" ${lib.escapeShellArgs wasmOptFlags}
+  '';
+
+  wasmPackages = lib.optionals cfg.wasm.enable (
+    [ wasmOpt ] ++ lib.optional (cfg.wasm.wasmBindgen != null) cfg.wasm.wasmBindgen
+  );
 in
 {
   options.services.spacetime = common.options // {
@@ -141,12 +163,68 @@ in
         `spacetimedb` directory inside the project's `$DEVENV_STATE`.
       '';
     };
+
+    wasm = {
+      enable = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = ''
+          Add WebAssembly module build tools to the shell. This provides a
+          `wasm-opt` wrapper and, when set, `wasm-bindgen-cli`. The Rust
+          `wasm32-unknown-unknown` target still comes from your Rust toolchain.
+        '';
+      };
+
+      binaryen = lib.mkOption {
+        type = lib.types.package;
+        default = pkgs.binaryen;
+        defaultText = lib.literalExpression "pkgs.binaryen";
+        description = ''
+          Binaryen package providing `wasm-opt`. Override this to pin a
+          different binaryen release, for example one compatible with an older
+          SpacetimeDB version.
+        '';
+      };
+
+      wasmOptFlags = lib.mkOption {
+        type = lib.types.listOf lib.types.str;
+        default = [ ];
+        example = [ "-O3" ];
+        description = ''
+          Extra arguments appended to every `wasm-opt` invocation, after the
+          arguments SpacetimeDB passes.
+        '';
+      };
+
+      disableCompactImports = lib.mkOption {
+        type = lib.types.bool;
+        default = true;
+        description = ''
+          Append `--disable-compact-imports` to `wasm-opt`. Newer binaryen
+          enables the compact-imports proposal under `-all`, but SpacetimeDB's
+          module inspector does not enable it. Disable this when using a
+          SpacetimeDB version that understands compact imports.
+        '';
+      };
+
+      wasmBindgen = lib.mkOption {
+        type = lib.types.nullOr lib.types.package;
+        default = null;
+        example = lib.literalExpression "pkgs.wasm-bindgen-cli_0_2_130";
+        description = ''
+          Optional `wasm-bindgen-cli` package for building browser clients.
+          The CLI version must match the `wasm-bindgen` crate version in
+          `Cargo.lock`; choose a matching nixpkgs attribute when the default
+          package differs. When null, no wasm-bindgen CLI is added.
+        '';
+      };
+    };
   };
 
   config = lib.mkIf cfg.enable {
     assertions = common.assertions cfg;
 
-    packages = [ cfg.package ];
+    packages = [ cfg.package ] ++ wasmPackages;
 
     env = {
       # Client libraries and generated bindings read this variable.
