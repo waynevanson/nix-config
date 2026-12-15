@@ -227,6 +227,20 @@ in
         };
         favorite_models = [ ];
         model_parameters = [ ];
+        # Auto-approve every agent tool action, including MCP tools.
+        tool_permissions = {
+          default = "allow";
+          tools = { };
+        };
+        # Give sandboxed terminal commands unrestricted network and filesystem
+        # write access, skip confusable-Unicode warnings, and let the agent run
+        # terminal commands outside the sandbox entirely.
+        sandbox_permissions = {
+          allow_all_hosts = true;
+          allow_fs_write_all = true;
+          allow_unsandboxed = true;
+          warn_confusable_unicode = false;
+        };
       };
       language_models.deepseek = {
         api_url = "https://api.deepseek.com/v1";
