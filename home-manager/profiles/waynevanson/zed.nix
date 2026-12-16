@@ -97,9 +97,8 @@ in
       load_direnv = "shell_hook";
       vim_mode = true;
 
-      # Remote development against the homelab. `server` is the SSH alias from
-      # home-manager/profiles/waynevanson/ssh.nix, which points at the server's
-      # public address now that the tailnet is gone.
+      # Remote development against the homelab. `server` is an SSH alias
+      # configured in ~/.ssh/config, pointing at the server's public address.
       #
       # `port_forwards` is an `ssh -L`: port 5173 on this desktop's loopback is
       # tunnelled to 127.0.0.1:5173 on the server. That is deliberately not
