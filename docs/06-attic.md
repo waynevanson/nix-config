@@ -48,9 +48,10 @@ Only push calls require a token.
 
 ## Push paths
 
-The server pushes automatically through `attic-client.service`
-(`attic watch-store default`). On the desktop the service is disabled in
-`modules/hostModules/desktop/default.nix`, but a token with push permission can
+Both hosts push automatically through `attic-client.service`
+(`attic watch-store default`), enabled on the server in
+`modules/hostModules/server/atticd.nix` and on the desktop in
+`modules/hostModules/desktop/default.nix`. A token with push permission can also
 be used manually:
 
 ```sh

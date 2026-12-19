@@ -15,7 +15,7 @@ let
       # virtualisation.docker.enable = true;
       virtualisation.containerd.enable = true;
       services = {
-        attic-client.enable = false;
+        attic-client.enable = true;
         cosmic.enable = false;
         gnome.enable = true;
         # Keeps running (and stops scanning out) with the lid closed; see
@@ -150,8 +150,11 @@ let
       systemd-boot.enable = true;
     };
     services.openssh.enable = true;
+    environment.systemPackages = [ pkgs.attic-client ];
     sops = {
       defaultSopsFile = ../../../.sops.secrets.yaml;
+      # Read by the attic-client watch-store service enabled above.
+      secrets.attic-client-token.key = "attic-client/token";
       age = {
         # The desktop decrypts with the user's age key, not the host SSH key.
         keyFile = "/home/waynevanson/.config/sops/age/keys.txt";
