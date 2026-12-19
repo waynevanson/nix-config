@@ -74,6 +74,14 @@ in
           proxy_set_header X-Forwarded-Proto $scheme;
           proxy_max_temp_file_size 0;
           client_max_body_size 0;
+          # atticd uploads chunks through this vhost; stream them and allow
+          # long transfers so slow Garage writes are not cut off at 60s.
+          proxy_http_version 1.1;
+          proxy_request_buffering off;
+          proxy_buffering off;
+          proxy_read_timeout 12h;
+          proxy_send_timeout 12h;
+          client_body_timeout 12h;
         '';
       };
     };

@@ -91,7 +91,9 @@ in
             install -d -m 700 /var/lib/attic-client/.config/attic
             install -m 600 ${configFile} /var/lib/attic-client/.config/attic/config.toml
           '';
-          ExecStart = "${cfg.package}/bin/attic watch-store ${escapeShellArg cfg.cache}";
+          # Cap parallel uploads so a burst of large paths does not saturate
+          # atticd/Garage I/O and trip request timeouts.
+          ExecStart = "${cfg.package}/bin/attic watch-store -j 2 ${escapeShellArg cfg.cache}";
           Restart = "on-failure";
           # Avoid burning through systemd's default start limit when the cache
           # or its certificate is temporarily unavailable.

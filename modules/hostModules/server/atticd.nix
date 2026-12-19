@@ -101,6 +101,15 @@ in
           proxy_set_header X-Forwarded-Proto $scheme;
           proxy_max_temp_file_size 0;
           client_max_body_size 0;
+          # Stream NAR uploads straight to atticd instead of spooling whole
+          # closures to disk. Pushing large paths takes longer than nginx's
+          # 60s default proxy timeouts while atticd writes chunks to Garage.
+          proxy_http_version 1.1;
+          proxy_request_buffering off;
+          proxy_buffering off;
+          proxy_read_timeout 12h;
+          proxy_send_timeout 12h;
+          client_body_timeout 12h;
         '';
       };
     };
