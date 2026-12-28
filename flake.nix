@@ -38,6 +38,10 @@
       # home-manager evaluates against nixpkgs-unstable, so track that build.
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    vocalinux = {
+      url = "github:VocaHQ/vocalinux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

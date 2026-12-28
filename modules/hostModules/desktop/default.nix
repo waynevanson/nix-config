@@ -127,6 +127,10 @@ let
         description = "Wayne Van Son";
         extraGroups = [
           "audio"
+          # Vocalinux needs `input` for evdev global shortcuts on Wayland (read
+          # access to all input devices) and `uinput` for ydotool typing.
+          "input"
+          "uinput"
           "video"
           "networkmanager"
           "wheel"
@@ -150,6 +154,10 @@ let
       systemd-boot.enable = true;
     };
     services.openssh.enable = true;
+    # Vocalinux (installed via Home Manager) uses ydotool and the evdev keyboard
+    # clone, which open /dev/uinput. Loads the module, creates the `uinput`
+    # group and installs the matching udev rule.
+    hardware.uinput.enable = true;
     environment.systemPackages = [ pkgs.attic-client ];
     sops = {
       defaultSopsFile = ../../../.sops.secrets.yaml;

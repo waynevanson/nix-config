@@ -11,6 +11,7 @@
     ./sccache.nix
     ./zed.nix
     inputs.sops-nix.homeManagerModules.sops
+    inputs.vocalinux.homeManagerModules.vocalinux
   ];
 
   home.enableNixpkgsReleaseCheck = false;
@@ -66,6 +67,8 @@
     enable = true;
     defaultEditor = true;
   };
+
+  programs.vocalinux.enable = true;
 
   programs.zsh = {
     enable = true;
