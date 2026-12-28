@@ -43,6 +43,14 @@
     zip
   ];
 
+  # GNOME Shell extensions are installed system-wide by the desktop host.
+  # AppIndicator provides the StatusNotifierWatcher Vocalinux needs for its
+  # tray icon.
+  dconf.settings."org/gnome/shell".enabled-extensions = [
+    "appindicatorsupport@rgcjonas.gmail.com"
+    "just-perfection-desktop@just-perfection"
+  ];
+
   programs.alacritty = {
     enable = true;
     theme = "catppuccin_mocha";

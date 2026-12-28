@@ -42,6 +42,7 @@ in
     environment.systemPackages = with pkgs; [
       gnome-tweaks
       # Installed system-wide; enable it in GNOME Tweaks or the Extensions app.
+      gnomeExtensions.appindicator
       gnomeExtensions.just-perfection
     ];
   };
